@@ -1,8 +1,9 @@
-import { motion } from 'motion/react'
+import { motion, type Variants } from 'motion/react'
 import { Link } from 'react-router'
 import { Reveal } from '../components/Reveal'
 import { Card, Chip, Section } from '../components/Ui'
 import { education, experience, languages, profile, skills, stats, summary } from '../data/cv'
+import { easeOut } from '../lib/motion'
 
 export function Introduction() {
   return (
@@ -13,7 +14,7 @@ export function Introduction() {
         <Reveal>
           <Card className="space-y-4 text-base leading-relaxed text-muted sm:p-8">
             {summary.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
+              <p key={p}>{p}</p>
             ))}
           </Card>
         </Reveal>
@@ -33,31 +34,22 @@ export function Introduction() {
                     <span className="text-sm whitespace-nowrap text-muted">{role.period}</span>
                   </div>
 
-                  {role.stack && role.stack.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {role.stack.map((s) => (
-                        <Chip key={s}>{s}</Chip>
-                      ))}
-                    </div>
+                  {'groups' in role ? (
+                    role.groups.map((g) => (
+                      <div key={g.name} className="mt-6 border-t border-line pt-5">
+                        <h4 className="font-semibold">
+                          {g.name} <span className="font-normal text-muted">· {g.description}</span>
+                        </h4>
+                        <Chips items={g.stack} className="mt-2" />
+                        <Points items={g.points} />
+                      </div>
+                    ))
+                  ) : (
+                    <>
+                      <Chips items={role.stack} className="mt-3" />
+                      <Points items={role.points} />
+                    </>
                   )}
-
-                  {role.points && <Points items={role.points} />}
-
-                  {role.groups?.map((g) => (
-                    <div key={g.name} className="mt-6 border-t border-line pt-5">
-                      <h4 className="font-semibold">
-                        {g.name} <span className="font-normal text-muted">· {g.description}</span>
-                      </h4>
-                      {g.stack.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {g.stack.map((s) => (
-                            <Chip key={s}>{s}</Chip>
-                          ))}
-                        </div>
-                      )}
-                      <Points items={g.points} />
-                    </div>
-                  ))}
                 </Card>
               </Reveal>
             </li>
@@ -71,11 +63,7 @@ export function Introduction() {
             <Reveal key={s.group} delay={i * 0.05} className={i === skills.length - 1 && skills.length % 2 ? 'sm:col-span-2' : ''}>
               <Card className="h-full">
                 <h3 className="mb-4 font-display text-lg font-semibold">{s.group}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {s.items.map((it) => (
-                    <Chip key={it}>{it}</Chip>
-                  ))}
-                </div>
+                <Chips items={s.items} />
               </Card>
             </Reveal>
           ))}
@@ -123,11 +111,12 @@ export function Introduction() {
   )
 }
 
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } },
+}
+
 function Hero() {
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } },
-  }
   return (
     <motion.section
       initial="hidden"
@@ -177,11 +166,22 @@ function Hero() {
   )
 }
 
+function Chips({ items, className = '' }: { items: string[]; className?: string }) {
+  if (items.length === 0) return null
+  return (
+    <div className={`flex flex-wrap gap-2 ${className}`}>
+      {items.map((it) => (
+        <Chip key={it}>{it}</Chip>
+      ))}
+    </div>
+  )
+}
+
 function Points({ items }: { items: string[] }) {
   return (
     <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-muted">
       {items.map((p) => (
-        <li key={p.slice(0, 32)} className="flex gap-3">
+        <li key={p} className="flex gap-3">
           <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
           <span>{p}</span>
         </li>
@@ -190,7 +190,7 @@ function Points({ items }: { items: string[] }) {
   )
 }
 
-export function PrimaryLink({ to, children }: { to: string; children: string }) {
+function PrimaryLink({ to, children }: { to: string; children: string }) {
   return (
     <Link
       to={to}

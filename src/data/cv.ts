@@ -1,14 +1,9 @@
-// All CV content lives here so it can be edited without touching components.
+type Group = { name: string; description: string; stack: string[]; points: string[] }
 
-export type Role = {
-  title: string
-  company: string
-  period: string
-  /** Optional client/project groups (e.g. EPAM engagements) */
-  groups?: { name: string; description: string; stack: string[]; points: string[] }[]
-  points?: string[]
-  stack?: string[]
-}
+type Role = { title: string; company: string; period: string } & (
+  | { stack: string[]; points: string[] }
+  | { groups: Group[] }
+)
 
 export const profile = {
   name: 'Arayik Hambardzumyan',
