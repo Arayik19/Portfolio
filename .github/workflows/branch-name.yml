@@ -1,0 +1,17 @@
+name: Branch name
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^(feature|bugfix|refactor|hotfix)-[0-9]+-[a-z0-9]+(-[a-z0-9]+){0,4}$ ]]; then
+            echo "Branch '$BRANCH' does not match type-ticketnumber-description. See docs/rules/branch-naming.md."
+            exit 1
+          fi
