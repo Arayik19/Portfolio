@@ -1,0 +1,23 @@
+// A few common GitHub language colours; anything else falls back to the theme cyan.
+export const languageColors: Record<string, string> = {
+  TypeScript: '#3178c6',
+  JavaScript: '#f1e05a',
+  Python: '#3572A5',
+  Java: '#b07219',
+  'C#': '#178600',
+  'C++': '#f34b7d',
+  C: '#555555',
+  Go: '#00ADD8',
+  Rust: '#dea584',
+  Kotlin: '#A97BFF',
+  Swift: '#F05138',
+  Dart: '#00B4AB',
+  PHP: '#4F5D95',
+  Ruby: '#701516',
+  HTML: '#e34c26',
+  CSS: '#563d7c',
+  SCSS: '#c6538c',
+  Vue: '#41b883',
+  Shell: '#89e051',
+  'Jupyter Notebook': '#DA5B0B',
+}

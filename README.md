@@ -11,6 +11,9 @@ npm run dev
 
 ## Structure
 
-- `src/data/cv.ts` — all CV / profile content
-- `src/pages` — Introduction, Projects, Contact
-- `src/components` — header, theme toggle, cursor spotlight, reveal animations
+- `src/app` — app shell and route table
+- `src/routes` — Introduction, Projects, Contact and 404 pages
+- `src/features` — site shell, CV sections, GitHub projects, contact list
+- `src/constants/cv.ts` — all CV / profile content
+
+Coding rules live in [`docs/rules`](docs/rules/README.md).

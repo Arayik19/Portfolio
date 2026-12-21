@@ -1,0 +1,6 @@
+export {Hero} from './components/hero'
+export {AboutSection} from './components/about-section'
+export {SkillsSection} from './components/skills-section'
+export {ContactCallout} from './components/contact-callout'
+export {EducationSection} from './components/education-section'
+export {ExperienceSection} from './components/experience-section'
