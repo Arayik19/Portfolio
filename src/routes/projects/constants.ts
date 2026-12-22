@@ -4,6 +4,7 @@ import type {Repo} from '@/types/repo'
 export const hiddenRepos = ['snake', 'routedcarlist', 'nodejscustomtask']
 
 // Repos to always show first. The entry is a fallback, used only when GitHub's list does not include the repo.
+// Its homepage is also used when the repo on GitHub has no website set.
 export const pinnedRepos: Repo[] = [
   {
     id: -1,
@@ -11,7 +12,7 @@ export const pinnedRepos: Repo[] = [
     archived: false,
     name: 'spark-deck',
     forks_count: 0,
-    homepage: null,
+    homepage: 'https://arayik19.github.io/spark-deck/',
     stargazers_count: 0,
     language: 'TypeScript',
     pushed_at: '2026-12-21T13:20:40Z',

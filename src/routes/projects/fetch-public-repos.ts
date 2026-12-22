@@ -23,8 +23,9 @@ export async function fetchPublicRepos(username: string, signal?: AbortSignal): 
     .filter((r) => !r.fork && normalize(r.name) !== normalize(username) && !hiddenRepos.includes(normalize(r.name)))
     .sort((a, b) => b.stargazers_count - a.stargazers_count || Date.parse(b.pushed_at) - Date.parse(a.pushed_at))
 
-  const pinned = pinnedRepos.map((p) => fetched.find((r) => normalize(r.name) === normalize(p.name)) ?? p)
-  const repos = [...pinned, ...fetched.filter((r) => !pinned.includes(r))]
+  const found = pinnedRepos.map((p) => fetched.find((r) => normalize(r.name) === normalize(p.name)))
+  const pinned = pinnedRepos.map((p, i) => (found[i] ? { ...found[i], homepage: found[i].homepage || p.homepage } : p))
+  const repos = [...pinned, ...fetched.filter((r) => !found.includes(r))]
 
   try {
     sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), repos }))
